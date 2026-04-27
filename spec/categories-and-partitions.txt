@@ -1,0 +1,58 @@
+# mutatetxt — Category-Partition Specification
+
+# Program
+
+  File:
+    last parameter is not a path.   [error]
+    terminates without newline. [error]
+    file is empty. [single]
+    file contains only newline character. [single]
+    file contains content. [property valid_file]
+
+
+  Options:
+    missing parameter.            [error]
+    unrecognized option.         [error]
+
+# Flags
+  Duplicate [if valid_file]:
+    9 >= integer >=0. [property duplicate]
+    integer less than 0. [error]
+    integer greater than 9. [error]
+    non-integer parameter. [error]
+
+  Format Text [if valid_file]:
+    valid style string provided. [property valid_style]
+    valid substring string provided. [property valid_substring]
+    valid style and substring options provided. [property valid_format]
+    invalid style parameter.      [error]
+    empty substring parameter.    [error]
+
+  Case Insensitive [if valid_file]:
+    option used without parameters. [property case_insensitive]
+    missing the "k" options. [property missing_k]
+    missing the "e" option. [property missing_e]
+    missing both options. [error]
+    providing a parameter. [error]
+
+  Keep Lines [if valid_file]:
+    valid string provided. [property keep_lines]
+    "e" option provided. [if !missing_e] [error]
+
+  Exclude Lines [if valid_file]:
+    valid string provided. [property exclude_lines]
+    "k" options provided. [if !missing_k] [error]
+
+  Line Numbers [if valid_file]:
+    9 >= integer >=1. [property line_numbers]
+    integer less than 1. [error]
+    integer greater than 9. [error]
+    non-integer parameter. [error]
+
+  Repetition:
+    no repetition.
+    duplicate option repeated with different values. [if duplicate]
+    format option repeated with different styles. [if valid_format]
+    keep lines option repeated with different integers. [if keep_lines]
+    exclude lines option repeated with different integers. [if keep_lines]
+    line numbers option repeated with different padding. [if line_numbers]
